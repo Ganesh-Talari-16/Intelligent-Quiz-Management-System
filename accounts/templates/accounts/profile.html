@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="container profile-page">
+  <div class="profile-card">
+
+    <div class="profile-header">
+      <div class="avatar-circle">
+        {{ user.username|first|upper }}
+      </div>
+
+      <div class="profile-info">
+        <h2>{{ user.username }}</h2>
+        <p class="email">{{ user.email }}</p>
+      </div>
+    </div>
+
+    <div class="profile-details">
+      <h3>Account Details</h3>
+      <ul>
+        <li><strong>Username:</strong> {{ user.username }}</li>
+        <li><strong>Email:</strong> {{ user.email }}</li>
+        <li><strong>Preferred Difficulty:</strong> 
+            {{ user.preferred_difficulty|default:"Not set" }}
+        </li>
+        <li><strong>Preferred Categories:</strong>
+          {% if user.preferred_categories %}
+            {{ user.preferred_categories|join:", " }}
+          {% else %}
+            Not set
+          {% endif %}
+        </li>
+        <li><strong>Current Streak:</strong> {{ user.current_streak }}</li>
+        <li><strong>Last Quiz Date:</strong> {{ user.last_quiz_date|default:"No quiz attempted" }}</li>
+      </ul>
+    </div>
+
+    <div class="profile-actions">
+      <a href="#" class="btn-primary">Edit Profile</a>
+      <a href="{% url 'accounts:logout' %}" class="btn-outline">Logout</a>
+      <a href="{% url 'home' %}" class="btn-outline">Go Home</a>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

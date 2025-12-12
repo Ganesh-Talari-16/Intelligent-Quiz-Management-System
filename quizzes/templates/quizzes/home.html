@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <h1>Learn Smart. Test Smarter.</h1>
+      <p class="lead">A modern AI-powered quiz platform designed for students and professionals.</p>
+      <div class="cta">
+        <a class="btn-primary" href="{% url 'accounts:register' %}">Register</a>
+        <a class="btn-primary" href="{% url 'accounts:login' %}">Login</a>
+
+      </div>
+      <div class="stats">
+        <div><h2>120</h2><small>Quizzes Delivered</small></div>
+        <div><h2>500+</h2><small>Active Users</small></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="{% static 'images/logo.png' %}" alt="illustration" />
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

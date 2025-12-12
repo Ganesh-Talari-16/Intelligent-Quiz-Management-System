@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dashboard container">
+  <div class="welcome-card">
+    <div class="avatar">G</div>
+    <div>
+      <h2>Welcome back, {{ user.username }} 👋</h2>
+      <p>Continue your learning journey with AI-powered quizzes.</p>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <a class="card" href="{% url 'quizzes:list' %}"><i class="fa fa-book"></i><h3>Start New Quiz</h3><p>Choose a category & difficulty level.</p></a>
+    <div class="card"><i class="fa fa-chart-bar"></i><h3>Performance Report</h3><p>See your improvements & analytics.</p></div>
+    <div class="card"><i class="fa fa-history"></i><h3>Resume Previous Quiz</h3><p>Pick up right where you left off.</p></div>
+    <div class="card"><i class="fa fa-cog"></i><h3>Preferences</h3><p>Set difficulty, topics & goals.</p></div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat box"><h1>7</h1><p>Quizzes Completed</p></div>
+    <div class="stat box"><h1>92%</h1><p>Avg Accuracy</p></div>
+    <div class="stat box"><h1>2</h1><p>Active Streak (Days)</p></div>
+  </div>
+</section>
+{% endblock %}

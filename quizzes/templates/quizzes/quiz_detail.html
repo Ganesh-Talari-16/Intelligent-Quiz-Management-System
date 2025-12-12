@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container quiz-detail">
+  <h2>Quiz: {{ attempt.template.title }}</h2>
+  <div class="timer">Time left: <span id="time-left">{{ attempt.time_limit_seconds }}</span> seconds</div>
+  <form method="post" action="{% url 'quizzes:submit' attempt.id %}">
+    {% csrf_token %}
+    {% for item in items %}
+      <div class="question">
+        <p><strong>{{ item.pos }}. </strong> {{ item.q_text }}</p>
+        <div class="options">
+          {% for opt in item.q_options %}
+            <label class="option">
+              <input type="radio" name="answer_{{ item.pos }}" value="{{ opt.key }}">
+              {{ opt.key }}. {{ opt.text }}
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+    <button class="btn-primary full">Submit</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Basic timer for the quiz - uses element id time-left
+  let timeLeft = parseInt(document.getElementById('time-left').innerText);
+  const tEl = document.getElementById('time-left');
+  const timer = setInterval(() => {
+    timeLeft -= 1;
+    tEl.innerText = timeLeft;
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      alert("Time's up! Submitting...");
+      document.forms[0].submit();
+    }
+  }, 1000);
+</script>
+{% endblock %}

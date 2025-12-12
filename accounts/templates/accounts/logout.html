@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="auth-hero">
+  <div class="container auth-wrap">
+    <div class="card auth-card logout-card">
+      
+      <div class="logout-icon">
+        <img src="{% static 'images/logout.png' %}" alt="logout" />
+      </div>
+
+      <h2>You have been logged out</h2>
+      <p class="muted">Thank you for using AI Quiz Hub.</p>
+
+      <a href="{% url 'accounts:login' %}" class="btn-primary full">Login Again</a>
+      <a href="{% url 'home' %}" class="btn-outline full" style="margin-top: 10px;">Go to Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+<section class="signup-grid container">
+  <div class="left-panel">
+    <h1>AI Quiz Hub</h1>
+    <p>Learn smart. Test smarter.</p>
+    <ul class="features">
+      <li>🎯 Targeted quizzes</li>
+      <li>⚡ Topic-based practice</li>
+      <li>🤖 Adaptive AI question sets</li>
+      <li>🧠 Smart AI-generated questions</li>
+      <li>📈 Real-time performance insights</li>
+      <li>📊 Detailed analytics</li>
+      <li>⚡ Dynamic quiz engine</li>
+      <li>📂 Organized topics</li>
+      <li>🎓 Expert-level quizzes</li>
+    </ul>
+  </div>
+  <div class="right-panel">
+    <div class="card">
+      <h2>Create Account</h2>
+      <form method="post">{% csrf_token %}
+        {{ form|crispy }}
+        <button class="btn-primary full">Sign Up</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

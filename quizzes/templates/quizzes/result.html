@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container result">
+  <h2>Result</h2>
+  <div class="score-card">
+    <h1>{{ attempt.score|floatformat:1 }}%</h1>
+    <p>{{ attempt.correct_count }} / {{ attempt.total_questions }} correct</p>
+    <p>Time taken: {{ attempt.time_taken_seconds }} seconds</p>
+    <a href="{% url 'quizzes:list' %}" class="btn-outline">Try another quiz</a>
+  </div>
+
+  <div class="review">
+    <h3>Question Review</h3>
+    {% for item in attempt.items.all %}
+      <div class="review-item {% if item.is_correct %}correct{% else %}incorrect{% endif %}">
+        <p><strong>{{ item.pos }}.</strong> {{ item.q_text }}</p>
+        <p>Correct: {{ item.correct_option }} — Your answer: {{ item.selected_option }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
