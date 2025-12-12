@@ -1,1 +1,0 @@
-# Intelligent-Quiz-Management-System
